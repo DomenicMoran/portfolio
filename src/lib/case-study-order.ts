@@ -2,11 +2,11 @@ import type { CaseStudy } from "@/content/types";
 
 /** Ausgelieferte Produkte, Reihenfolge verbindlich (DE + EN). */
 export const FERTIG_FALLSTUDIEN = [
-  "menucloud",
   "salati",
   "nouri",
   "lexipulse",
   "dartile",
+  "menucloud",
 ] as const;
 
 const FERTIG = new Set<string>(FERTIG_FALLSTUDIEN);

@@ -28,11 +28,11 @@ const stub = (id: string): CaseStudy => ({
 describe("case-study-order", () => {
   it("kennt die fünf fertigen Produkte", () => {
     expect(FERTIG_FALLSTUDIEN).toEqual([
-      "menucloud",
       "salati",
       "nouri",
       "lexipulse",
       "dartile",
+      "menucloud",
     ]);
   });
 
@@ -40,15 +40,15 @@ describe("case-study-order", () => {
     const input = ["mfc", "salati", "menucloud", "aether"].map(stub);
     const out = bereiteFallstudienVor(input);
     expect(out.map((s) => s.id)).toEqual([
-      "menucloud",
       "salati",
+      "menucloud",
       "mfc",
       "aether",
     ]);
     expect(out.find((s) => s.id === "mfc")?.prototyp).toBe(true);
     expect(out.find((s) => s.id === "menucloud")?.prototyp).toBe(false);
-    expect(out.find((s) => s.id === "menucloud")?.index).toBe("01");
-    expect(out.find((s) => s.id === "salati")?.index).toBe("02");
+    expect(out.find((s) => s.id === "menucloud")?.index).toBe("05");
+    expect(out.find((s) => s.id === "salati")?.index).toBe("01");
     expect(out.find((s) => s.id === "mfc")?.index).toBe("");
   });
 

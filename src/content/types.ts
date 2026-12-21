@@ -224,11 +224,14 @@ export type Content = {
     fertigTitel: string;
     /** CTA auf den fünf fertigen Produktkarten (DE/EN getrennt). */
     liveCta: string;
+    /** Kennzeichnung statt Live-Verweis für ein abgeschlossenes Produkt ohne Adresse. */
+    abgeschlossenCta: string;
     /** Die fünf ausgelieferten Systeme, Reihenfolge verbindlich. */
     fertig: readonly {
       name: string;
       beschreibung: string;
-      href: string;
+      /** Fehlt bei abgeschlossenen Produkten: kein Verweis auf eine pausierte Seite. */
+      href?: string;
       detailHref: string;
     }[];
     prototypTitel: string;

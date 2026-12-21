@@ -374,7 +374,7 @@ export const de: Content = {
     description: `Kurzprofil von ${siteDe.name}, ${siteDe.role} aus Berlin: fünf ausgelieferte Produkte, Prototypen und Kontakt auf einer Seite.`,
     positioning:
       "AI Product Engineer mit fünf ausgelieferten Produkten unter Moran Software " +
-      "(MenuCloud, Salati, NOURI, LexiPulse, Dartile) und weiteren Prototypen. " +
+      "(Salati, NOURI, LexiPulse, Dartile, MenuCloud) und weiteren Prototypen. " +
       "{commits} Commits seit März 2026, neben einem Vollzeitjob. " +
       "Softwareentwicklung autodidaktisch seit 2022. Schwerpunkt: " +
       "agentengestützte Entwicklung mit strikter Verifikationsdisziplin, " +

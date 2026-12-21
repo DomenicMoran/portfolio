@@ -162,7 +162,7 @@ export const en: Content = {
       { text: "not" },
       { text: "prototypes.", accent: true },
     ],
-    lede: `For the past ${buildTime} I have shipped five products under Moran Software: MenuCloud, Salati, NOURI, LexiPulse and Dartile, with real users, payments or store listings. MFC and other experiments are prototypes with their own purchase path.`,
+    lede: `For the past ${buildTime} I have shipped five products under Moran Software: Salati, NOURI, LexiPulse, Dartile and MenuCloud, with real users, payments or store listings. My full focus is on Salati; MenuCloud is completed and intentionally ended. MFC and other experiments are prototypes with their own purchase path.`,
     ctaPrimary: { label: "See the products", href: "#produkte" },
     ctaSecondary: { label: "Case studies", href: "#work" },
     tryIt: {
@@ -190,16 +190,10 @@ export const en: Content = {
     eyebrow: "Products",
     title: "My products",
     lede: "Five systems are shipped; the rest are prototypes or workshop pieces. All under Moran Software, built and operated by one person.",
-    fertigTitel: "In production",
+    fertigTitel: "Shipped",
     liveCta: "View live",
+    abgeschlossenCta: "Completed",
     fertig: [
-      {
-        name: "MenuCloud Berlin",
-        beschreibung:
-          "Multi-tenant SaaS for restaurants: own site, QR ordering, Stripe Connect payouts and multi-tenant cash-register compliance with Fiskaly TSE. Built and operated solo, including 7,800+ tests and ops workflows.",
-        href: "https://menucloud-berlin.de",
-        detailHref: "#case-menucloud",
-      },
       {
         name: "Salati",
         beschreibung:
@@ -227,6 +221,12 @@ export const en: Content = {
           "Dart counter that records every dart, not just totals: calibrated camera, eight game types, call-outs and stats from events, not guesses.",
         href: "https://dartile.de",
         detailHref: "#case-dartile",
+      },
+      {
+        name: "MenuCloud Berlin",
+        beschreibung:
+          "Multi-tenant SaaS for restaurants: own site, QR ordering, Stripe Connect payouts and multi-tenant cash-register compliance with Fiskaly TSE. Built solo, including 7,800+ tests and ops workflows. Intentionally completed to focus fully on Salati; the code and a free self-hosting guide are planned for release.",
+        detailHref: "#case-menucloud",
       },
     ],
     prototypTitel: "Prototypes & more",
@@ -541,7 +541,7 @@ export const en: Content = {
         "Multi-tenant SaaS for restaurants, including statutory fiscal signing",
       year: "2026",
       role: "Founder & sole developer",
-      statusLabel: "Live in production",
+      statusLabel: "Completed, focus on Salati",
       accent: "acid",
       disclosure: {
         teaser:
@@ -660,22 +660,18 @@ export const en: Content = {
         { value: "7,800+", label: "test cases" },
         { value: "EU", label: "hosting & data residency" },
       ],
-      links: [
-        {
-          label: "menucloud-berlin.de",
-          href: "https://menucloud-berlin.de",
-          kind: "live",
-        },
-      ],
+      // No live link any more: operation was intentionally ended on
+      // 21.12.2026 and the site is paused. A code link follows with the release.
+      links: [],
       architecture: "menucloud",
       articles: ["german-till-law-in-practice"],
       shots: [
         {
           src: "/shots/menucloud-desktop.webp",
-          alt: "Home page of menucloud-berlin.de promising zero commission, GDPR and cash-register compliance, with a preview of the self-service admin.",
+          alt: "Archive image of the MenuCloud home page promising zero commission, GDPR and cash-register compliance, with a preview of the self-service admin.",
           width: 1440,
           height: 1375,
-          label: "menucloud-berlin.de",
+          label: "Archive image of the website",
         },
         {
           src: "/shots/menucloud-app.webp",
@@ -1634,7 +1630,7 @@ export const en: Content = {
     eyebrow: "Who I am",
     portrait: "/portrait-dark.jpg",
     portraitPrint: "/portrait.jpg",
-    title: `${buildTimeTitle} five products in production.`,
+    title: `${buildTimeTitle} five shipped products.`,
     paragraphs: [
       /* Store counts keep growing, so a visible as-of date instead of a
          timeless claim.
@@ -2338,7 +2334,7 @@ export const en: Content = {
       "One-page profile of Domenic Moran, AI product engineer in Berlin: five shipped products, prototypes, path and contact on a single page.",
     positioning:
       "AI product engineer with five shipped products under Moran Software " +
-      "(MenuCloud, Salati, NOURI, LexiPulse, Dartile) and further prototypes. " +
+      "(Salati, NOURI, LexiPulse, Dartile, MenuCloud) and further prototypes. " +
       "{commits} commits since March 2026, " +
       "alongside a full-time job. Self-taught in software development since 2022. " +
       "Focus: agent-assisted development with strict verification discipline: " +

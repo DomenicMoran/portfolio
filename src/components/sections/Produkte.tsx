@@ -15,7 +15,7 @@ const PROTOTYPEN_ID = "produkte-prototypen";
  *
  * Steht nach Über-mich und Publikation, vor den Fallstudien. Der frühere
  * Schwerpunkt auf MFC als einzigem Kaufknopf widersprach der Reihenfolge in
- * `case-study-order.ts`: MenuCloud, Salati, NOURI, LexiPulse und Dartile sind
+ * `case-study-order.ts`: Salati, NOURI, LexiPulse, Dartile und MenuCloud sind
  * die ausgelieferten Produkte, MFC und der Rest stehen als Prototypen.
  */
 export function Produkte({ produkte }: { produkte: Content["produkte"] }) {
@@ -38,35 +38,56 @@ export function Produkte({ produkte }: { produkte: Content["produkte"] }) {
         <Reveal className="mt-14">
           <h3 className="text-eyebrow">{produkte.fertigTitel}</h3>
           <ul className="mt-6 flex flex-col gap-4">
-            {produkte.fertig.map((produkt) => (
-              <li key={produkt.name}>
-                <a
-                  href={produkt.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lit group border-line bg-surface/40 hover:border-acid/40 flex flex-col gap-3 rounded-2xl border p-7 transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-8"
-                >
+            {produkte.fertig.map((produkt) => {
+              const inhalt = (
+                <>
                   <div className="min-w-0">
                     <h4 className="text-title text-ink">{produkt.name}</h4>
-                    {/* `sm:text-[1rem]` und nicht `sm:text-base`: In diesem
-                        Farbsystem setzt `text-base` auch die Farbe
-                        `--color-base`, den Hintergrund. Gemessen an 1440 px
+                    {/* sm:text-[1rem] und nicht sm:text-base: In diesem
+                        Farbsystem setzt text-base auch die Farbe
+                        --color-base, den Hintergrund. Gemessen an 1440 px
                         stand die Beschreibung in rgb(11, 11, 14) auf
                         rgb(12, 12, 15), also 1:1. */}
                     <p className="text-ink-dim mt-2 max-w-2xl text-sm leading-relaxed text-pretty sm:text-[1rem]">
                       {produkt.beschreibung}
                     </p>
                   </div>
-                  <span className="text-ink-dim group-hover:text-acid inline-flex shrink-0 items-center gap-2 font-mono text-xs transition-colors">
-                    {produkte.liveCta}
-                    <ArrowUpRight
-                      className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden
-                    />
-                  </span>
-                </a>
-              </li>
-            ))}
+                  {produkt.href ? (
+                    <span className="text-ink-dim group-hover:text-acid inline-flex shrink-0 items-center gap-2 font-mono text-xs transition-colors">
+                      {produkte.liveCta}
+                      <ArrowUpRight
+                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden
+                      />
+                    </span>
+                  ) : (
+                    <span className="text-ink-dim inline-flex shrink-0 items-center gap-2 font-mono text-xs">
+                      {produkte.abgeschlossenCta}
+                    </span>
+                  )}
+                </>
+              );
+              const karte =
+                "lit group border-line bg-surface/40 flex flex-col gap-3 rounded-2xl border p-7 transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-8";
+              return (
+                <li key={produkt.name}>
+                  {produkt.href ? (
+                    <a
+                      href={produkt.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(karte, "hover:border-acid/40")}
+                    >
+                      {inhalt}
+                    </a>
+                  ) : (
+                    /* Abgeschlossenes Produkt ohne Adresse: kein Verweis auf
+                       eine pausierte Seite, die Karte ist reine Information. */
+                    <div className={karte}>{inhalt}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
 

@@ -2546,7 +2546,6 @@ const BRAUCHT_KIND = {
 {
   const ZUORDNUNG = [
     ["https://www.salati.pro", "Salati"],
-    ["https://menucloud-berlin.de", "MenuCloud"],
     ["https://www.nouri-fitness.de", "NOURI"],
   ];
 

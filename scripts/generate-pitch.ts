@@ -105,8 +105,7 @@ function normaliseCandidate(
       candidate.painPointSummary,
       "painPointSummary",
     ),
-    matchedProjects:
-      matchedProjects.length > 0 ? matchedProjects : ["MenuCloud Berlin"],
+    matchedProjects: matchedProjects.length > 0 ? matchedProjects : ["Salati"],
     linkedin: removeModelSalutationAndSignoff(
       requireText(candidate.linkedin, "linkedin"),
     ),
@@ -387,7 +386,7 @@ async function main() {
 
   const projects = lead.matchedProjects.map((project): Project => {
     const name = typeof project === "string" ? project : project.name;
-    return portfolioProjects[name] ?? portfolioProjects["MenuCloud Berlin"];
+    return portfolioProjects[name] ?? portfolioProjects["Salati"];
   });
   const uniqueProjects = [
     ...new Map(projects.map((project) => [project.name, project])).values(),

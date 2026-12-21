@@ -117,7 +117,7 @@ export const about = {
   portrait: "/portrait-dark.jpg" as string,
   /* Fuer den One-Pager, der auf Papier geht. */
   portraitPrint: "/portrait.jpg" as string,
-  title: `${bauzeitNominativ} fünf Produkte in Produktion.`,
+  title: `${bauzeitNominativ} fünf ausgelieferte Produkte.`,
   paragraphs: [
     /* Die Store-Zahlen wachsen weiter, deshalb ein sichtbares Stand-Datum
        statt einer zeitlosen Behauptung.
@@ -425,7 +425,7 @@ export const hero = {
      überall sonst,
      belegt über die 13 Fallstudien dieser Seite. Der persönliche Werdegang
      bleibt im Abschnitt „Über mich" weiter unten. */
-  lede: `Seit ${bauzeit} betreibe ich unter Moran Software fünf ausgelieferte Produkte: MenuCloud, Salati, NOURI, LexiPulse und Dartile, mit echten Nutzern, Zahlungen oder Store-Einträgen. MFC und weitere Experimente sind Prototypen mit eigenem Kaufweg.`,
+  lede: `Seit ${bauzeit} entwickle ich unter Moran Software fünf ausgelieferte Produkte: Salati, NOURI, LexiPulse, Dartile und MenuCloud, mit echten Nutzern, Zahlungen oder Store-Einträgen. Mein voller Fokus liegt auf Salati; MenuCloud ist abgeschlossen und bewusst beendet. MFC und weitere Experimente sind Prototypen mit eigenem Kaufweg.`,
   ctaPrimary: { label: "Produkte ansehen", href: "#produkte" },
   ctaSecondary: { label: "Fallstudien", href: "#work" },
   tryIt: {
@@ -461,16 +461,10 @@ export const produkte = {
   eyebrow: "Produkte",
   title: "Eigene Produkte",
   lede: "Fünf Systeme sind fertig ausgeliefert, der Rest ist Prototyp oder Werkstück. Alles unter Moran Software, allein gebaut und betrieben.",
-  fertigTitel: "In Produktion",
+  fertigTitel: "Ausgeliefert",
   liveCta: "Live ansehen",
+  abgeschlossenCta: "Abgeschlossen",
   fertig: [
-    {
-      name: "MenuCloud Berlin",
-      beschreibung:
-        "Multi-Tenant-SaaS für Gastronomie: eigene Website, QR-Bestellung, Stripe-Connect-Auszahlung und mandantenfähige KassenSichV mit Fiskaly-TSE. Allein gebaut inklusive über 7.800 Tests und Betriebs-Workflows.",
-      href: "https://menucloud-berlin.de",
-      detailHref: "#case-menucloud",
-    },
     {
       name: "Salati",
       beschreibung:
@@ -498,6 +492,12 @@ export const produkte = {
         "Dart-Counter, der jeden Pfeil einzeln erfasst statt nur Summen: Kamera mit Kalibrierung, acht Spielmodi, Call-outs und Statistik aus Ereignissen, nicht aus Schätzungen.",
       href: "https://dartile.de",
       detailHref: "#case-dartile",
+    },
+    {
+      name: "MenuCloud Berlin",
+      beschreibung:
+        "Multi-Tenant-SaaS für Gastronomie: eigene Website, QR-Bestellung, Stripe-Connect-Auszahlung und mandantenfähige KassenSichV mit Fiskaly-TSE. Allein gebaut inklusive über 7.800 Tests und Betriebs-Workflows. Bewusst abgeschlossen, um mich ganz auf Salati zu konzentrieren; Code und eine kostenlose Anleitung zum Selbst-Hosten sind für die Veröffentlichung geplant.",
+      detailHref: "#case-menucloud",
     },
   ],
   prototypTitel: "Prototypen & weitere",
@@ -803,7 +803,7 @@ export const caseStudies: CaseStudy[] = [
       "Multi-Tenant-SaaS für Gastronomie, inklusive gesetzlicher Fiskalisierung",
     year: "2026",
     role: "Gründer & alleiniger Entwickler",
-    statusLabel: "Live in Produktion",
+    statusLabel: "Abgeschlossen, Fokus auf Salati",
     accent: "acid",
     disclosure: {
       teaser:
@@ -928,19 +928,15 @@ export const caseStudies: CaseStudy[] = [
       // Frage, und solange die Zahl nicht nachzählbar ist, bleibt die Zeile
       // leer statt ungefähr.
     ],
-    links: [
-      {
-        label: "menucloud-berlin.de",
-        href: "https://menucloud-berlin.de",
-        kind: "live",
-      },
-    ],
+    // Kein Live-Verweis mehr: Der Betrieb ist am 21.12.2026 bewusst beendet,
+    // die Seite pausiert. Ein Code-Verweis folgt mit der Veröffentlichung.
+    links: [],
     architecture: "menucloud",
     articles: ["kassensichv-in-der-praxis"],
     shots: [
       {
         src: "/shots/menucloud-desktop.webp",
-        alt: "Startseite von menucloud-berlin.de mit dem Versprechen null Provision, DSGVO und KassenSichV sowie einer Vorschau des Self-Service-Admins.",
+        alt: "Archivbild der MenuCloud-Startseite mit dem Versprechen null Provision, DSGVO und KassenSichV sowie einer Vorschau des Self-Service-Admins.",
         /* Der Ausschnitt endet an der Sektionskante, nicht an einer runden
            Zahl: Die vorherige Aufnahme war 1440 x 900 und schnitt quer durch
            die Knopfreihe. Dazu trug sie eine echte Bildlaufleiste am Rand,
@@ -950,7 +946,7 @@ export const caseStudies: CaseStudy[] = [
            Kante. Gemessen wird sie jetzt von `scripts/capture-shots.mjs`. */
         width: 1440,
         height: 1375,
-        label: "menucloud-berlin.de",
+        label: "Archivbild der Website",
       },
       {
         // Store-Aufnahme aus dem Projekt selbst, die Fallstudie nennt die
