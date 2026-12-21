@@ -5,6 +5,8 @@ type MatchedProject = {
   description: string;
   url: string;
   tags?: string[];
+  /** Beendetes Eigenprojekt: keine Live-Beschriftung (siehe targeted-projects.ts). */
+  abgeschlossen?: boolean;
 };
 
 export type TargetedCompany = {

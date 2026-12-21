@@ -57,13 +57,14 @@ export const targetedPageCopy = {
   about: {
     kicker: "Kurz zu mir",
     heading: "Domenic Moran, Product Engineer aus Berlin.",
-    body: "Ich baue digitale Produkte nicht nur bis zum ersten Screen: Interface, API, Datenmodell und Release gehören für mich zusammen. Dazu zählen SaaS-Produkte wie MenuCloud genauso wie Salati, eine Gebetszeiten-App für Mobile und TV. Am liebsten arbeite ich mit einem kleinen Team an einer klaren Aufgabe, die Nutzer wirklich spüren.",
+    body: "Ich baue digitale Produkte nicht nur bis zum ersten Screen: Interface, API, Datenmodell und Release gehören für mich zusammen. Dazu zählen Apps wie Salati, meine Gebetszeiten-App für Mobile und TV, an der ich aktuell mit vollem Fokus arbeite, genauso wie abgeschlossene SaaS-Projekte wie MenuCloud. Am liebsten arbeite ich mit einem kleinen Team an einer klaren Aufgabe, die Nutzer wirklich spüren.",
     github: "GitHub ansehen",
     linkedin: "LinkedIn-Profil",
     portfolio: "Portfolio mit Live-Demos",
   },
   workKicker: "Belege statt Behauptungen",
   projectLabel: "Live-Projekt öffnen",
+  projectLabelAbgeschlossen: "Abgeschlossenes Eigenprojekt · Fallstudie",
   fallbackProject: {
     name: "Weitere Produktarbeit",
     description:
@@ -72,11 +73,11 @@ export const targetedPageCopy = {
   },
   projectDescriptions: {
     "MenuCloud Berlin":
-      "Mandantenfähige SaaS für Betrieb, Zahlungen und Datenflüsse, von Produktidee bis Betrieb umgesetzt.",
+      "Abgeschlossenes Eigenprojekt: mandantenfähige SaaS für Betrieb, Zahlungen und Datenflüsse, allein gebaut und bewusst beendet, um mich auf Salati zu konzentrieren.",
     NOURI:
       "Produkt-App mit einem klaren täglichen Ablauf, über Web und Mobile konsequent aus einer Hand entwickelt.",
     Salati:
-      "Mobile App im Live-Betrieb mit verlässlicher Auslieferung und Plattform-Integration.",
+      "Aktuelles Hauptprojekt: mobile App im Live-Betrieb mit verlässlicher Auslieferung und Plattform-Integration.",
     WohnungsJäger:
       "KI-gestützter Produkt-Workflow für eine vertrauenswürdige Nutzerreise im Consumer-Bereich.",
   },

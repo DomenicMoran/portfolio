@@ -24,12 +24,6 @@ type Lead = {
 };
 
 const portfolioProjects: Record<string, Project> = {
-  "MenuCloud Berlin": {
-    name: "MenuCloud Berlin",
-    description: "Multi-tenant commerce and operations SaaS.",
-    url: "https://domenicmoran.de/#case-menucloud",
-    tags: ["TypeScript", "PostgreSQL", "Operations"],
-  },
   Salati: {
     name: "Salati",
     description:
@@ -49,6 +43,13 @@ const portfolioProjects: Record<string, Project> = {
     description: "Product app built around a focused daily user workflow.",
     url: "https://domenicmoran.de/#case-nouri",
     tags: ["Product", "Mobile"],
+  },
+  "MenuCloud Berlin": {
+    name: "MenuCloud Berlin",
+    description:
+      "Abgeschlossenes Eigenprojekt: mandantenfähige SaaS für Betrieb, Zahlungen und Datenflüsse, bewusst beendet zugunsten von Salati.",
+    url: "https://domenicmoran.de/#case-menucloud",
+    tags: ["TypeScript", "PostgreSQL", "Operations"],
   },
 };
 
@@ -304,7 +305,7 @@ async function main() {
       : "",
     `Page text: ${pageText}`,
     "Return companyName, founderName, techStack, painPointSummary, matchedProjects, linkedin and email.",
-    "matchedProjects must be an array of 1–3 project names chosen only from MenuCloud Berlin, Salati, WohnungsJäger, NOURI.",
+    "matchedProjects must be an array of 1–3 project names chosen only from Salati, NOURI, WohnungsJäger, MenuCloud Berlin. Salati is the current main project and must be listed first; MenuCloud Berlin is a completed project and may only be listed after Salati, never alone and never as the primary project.",
     "painPointSummary is shown on the landing page: 1-2 short German sentences, positive, saying what the product does and what makes it attractive to work on (like 'Mich reizt an X, dass ...' but without that phrase). Never frame a problem, challenge or gap; never use the words Herausforderung, Problem, löst, adressiert, Schmerzpunkt. No generic marketing phrases.",
     "painPointSummary must not address the reader directly (no du/dein/euch/euer, no Sie/Ihr); describe the product in the third person.",
     `Name one concrete product feature. The email must include https://domenicmoran.de and this exact sentence: ${targetedAvailability.full}.`,
@@ -391,6 +392,12 @@ async function main() {
   const uniqueProjects = [
     ...new Map(projects.map((project) => [project.name, project])).values(),
   ];
+  // Salati zuerst, abgeschlossene Projekte (MenuCloud Berlin) zuletzt.
+  const rang = (name: string) =>
+    name === "Salati" ? 0 : name === "MenuCloud Berlin" ? 2 : 1;
+  uniqueProjects.sort((a, b) => rang(a.name) - rang(b.name));
+  if (!uniqueProjects.some((project) => project.name === "Salati"))
+    uniqueProjects.unshift(portfolioProjects["Salati"]);
   const row = {
     slug,
     company_name: lead.companyName,

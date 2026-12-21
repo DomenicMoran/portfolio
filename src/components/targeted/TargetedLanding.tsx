@@ -408,7 +408,9 @@ export function TargetedLanding({ company, mailto, anrede }: Props) {
                 </div>
                 <div className="border-line relative z-10 mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
                   <span className="text-acid text-sm font-medium">
-                    {targetedPageCopy.projectLabel}
+                    {project.abgeschlossen
+                      ? targetedPageCopy.projectLabelAbgeschlossen
+                      : targetedPageCopy.projectLabel}
                   </span>
                   {project.tags?.length ? (
                     <span className="text-ink-faint font-mono text-[11px] tracking-wide">

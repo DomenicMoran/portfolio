@@ -7,6 +7,7 @@ import { getTargetedCompany } from "@/lib/targeted-companies";
 import { resolveAnredeOnServer } from "@/lib/targeted-du-slugs.server";
 import { site } from "@/content/site";
 import { mailAdresse } from "@/lib/mailto";
+import { ordneProjekte } from "@/lib/targeted-projects";
 import { ContentProviderDe } from "@/content/ContentProviderDe";
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -64,12 +65,14 @@ export default async function TargetedCompanyPage({ params }: Props) {
   const descriptions = targetedPageCopy.projectDescriptions;
   const withCopy = {
     ...company,
-    matched_projects: company.matched_projects.map((project) => ({
-      ...project,
-      description:
-        descriptions[project.name as keyof typeof descriptions] ??
-        project.description,
-    })),
+    matched_projects: ordneProjekte(company.matched_projects).map(
+      (project) => ({
+        ...project,
+        description:
+          descriptions[project.name as keyof typeof descriptions] ??
+          project.description,
+      }),
+    ),
   };
   return (
     <TargetedLanding
